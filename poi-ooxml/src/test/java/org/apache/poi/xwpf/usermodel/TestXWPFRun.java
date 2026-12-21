@@ -122,6 +122,22 @@ class TestXWPFRun {
     }
 
     @Test
+    void testSetTextNullDoesNotCreateXsiNil() {
+        XWPFRun run = p.createRun();
+
+        run.setText(null);
+        assertEquals("", run.getText(0));
+        run.setText(null, 0);
+        assertEquals("", run.getText(0));
+        assertThat(run.getCTR().xmlText(), not(containsString("xsi:nil")));
+
+        XWPFTableCell cell = doc.createTable(1, 1).getRow(0).getCell(0);
+        cell.setText(null);
+        assertEquals("", cell.getText());
+        assertThat(cell.getCTTc().xmlText(), not(containsString("xsi:nil")));
+    }
+
+    @Test
     void testGetTextWithNoBreakHyphen() {
         ctRun.addNewT().setStringValue("TEST STRING 1");
         ctRun.addNewInstrText().setStringValue("InstrText");

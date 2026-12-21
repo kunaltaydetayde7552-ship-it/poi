@@ -472,7 +472,7 @@ public class XWPFRun implements ISDTContents, IRunElement, CharacterRun {
             throw new ArrayIndexOutOfBoundsException("Value too large for the parameter position in XWPFRun.setText(String value,int pos)");
         }
         CTText t = (pos < run.sizeOfTArray() && pos >= 0) ? run.getTArray(pos) : run.addNewT();
-        t.setStringValue(value);
+        t.setStringValue(value == null ? "" : value);
         preserveSpaces(t);
     }
 
